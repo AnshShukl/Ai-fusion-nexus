@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge" // Or use div if badge not installed
+// Badge component removed; using inline elements instead
 import { Clock, MapPin, AlertCircle } from "lucide-react"
 
 // MOCK DATA: Friday Schedule (Matching today's date in your context)

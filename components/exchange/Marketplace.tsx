@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge" // Ensure you have this or use a div
+// Badge component removed; using inline elements instead
 import { Tag } from "lucide-react"
 
 // MOCK DATA

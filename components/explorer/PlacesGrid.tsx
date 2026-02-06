@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge" // Or use a simple div with rounded corners
+// Badge component removed; using inline elements instead
 import { Star, MapPin, Coffee, BookOpen, Utensils } from "lucide-react"
 
 // MOCK DATA: Local Ropar/Campus Spots

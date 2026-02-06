@@ -24,7 +24,7 @@ export default function ExplorerPage() {
             <PlacesGrid />
             
             {/* Promo Banner for "Hidden Spots" */}
-            <div className="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-xl p-6 text-white flex justify-between items-center">
+            <div className="bg-linear-to-r from-purple-500 to-indigo-600 rounded-xl p-6 text-white flex justify-between items-center">
                 <div>
                     <h3 className="font-bold text-lg">Found a hidden gem?</h3>
                     <p className="text-indigo-100 text-sm">Share your favorite study spot or rooftop view.</p>

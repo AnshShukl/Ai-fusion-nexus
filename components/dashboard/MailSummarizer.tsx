@@ -52,7 +52,7 @@ export function MailSummarizer() {
 
   return (
     <Card className="h-full border-indigo-100 shadow-sm">
-      <CardHeader className="bg-gradient-to-r from-indigo-50 to-white">
+      <CardHeader className="bg-linear-to-r from-indigo-50 to-white">
         <CardTitle className="flex items-center gap-2 text-indigo-700">
           <Sparkles className="h-5 w-5 fill-indigo-200" />
           Mail Summarizer
@@ -64,7 +64,7 @@ export function MailSummarizer() {
           <div className="space-y-4">
             <Textarea 
               placeholder="Paste email here..." 
-              className="min-h-[150px] resize-none focus-visible:ring-indigo-500"
+              className="min-h-37.5 resize-none focus-visible:ring-indigo-500"
               value={text}
               onChange={(e) => setText(e.target.value)}
             />

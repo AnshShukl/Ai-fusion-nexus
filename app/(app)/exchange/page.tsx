@@ -11,7 +11,7 @@ export default function ExchangePage() {
       </div>
 
       <Tabs defaultValue="lost-found" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 max-w-[400px]">
+        <TabsList className="grid w-full grid-cols-2 max-w-100">
           <TabsTrigger value="lost-found">Lost & Found</TabsTrigger>
           <TabsTrigger value="marketplace">Buy & Sell</TabsTrigger>
         </TabsList>
