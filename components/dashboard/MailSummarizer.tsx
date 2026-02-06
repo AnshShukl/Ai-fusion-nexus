@@ -16,20 +16,33 @@ type SummaryResponse = {
 export function MailSummarizer() {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<SummaryResponse | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const [text, setText] = useState("")
 
   const handleSummarize = async () => {
     if (!text) return;
     setLoading(true);
+    setError(null);
     
     try {
       const response = await fetch('/api/summarize', {
         method: 'POST',
         body: JSON.stringify({ text }),
       });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        const msg = err?.error || err?.details || `Request failed: ${response.status}`;
+        setError(String(msg));
+        return;
+      }
       
       const data = await response.json();
-      setResult(data);
+      const safeResult: SummaryResponse = {
+        summary: typeof data?.summary === "string" ? data.summary : "",
+        actionItems: Array.isArray(data?.actionItems) ? data.actionItems : [],
+        priority: data?.priority === "High" || data?.priority === "Medium" ? data.priority : "Low",
+      };
+      setResult(safeResult);
     } catch (error) {
       console.error("Failed to summarize", error);
     } finally {
@@ -66,6 +79,12 @@ export function MailSummarizer() {
         ) : (
           <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2">
             {/* Priority Badge */}
+            {error && (
+              <div className="flex items-center gap-2 text-sm text-red-700 bg-red-50 p-2 rounded">
+                <AlertCircle className="h-4 w-4" />
+                <span>{error}</span>
+              </div>
+            )}
             <div className="flex justify-end">
                 <span className={`text-xs px-2 py-1 rounded-full font-bold uppercase ${
                     result.priority === 'High' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
@@ -81,7 +100,7 @@ export function MailSummarizer() {
             </div>
 
             {/* Action Items List */}
-            {result.actionItems.length > 0 && (
+            {(result.actionItems?.length ?? 0) > 0 && (
                 <div className="space-y-2">
                     <h4 className="text-xs font-semibold text-muted-foreground uppercase">To-Do List</h4>
                     {result.actionItems.map((item, i) => (
